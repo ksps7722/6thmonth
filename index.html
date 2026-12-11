@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Six Months of Us 💜</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- FLOATING HEARTS -->
+    <div id="hearts"></div>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+        ♫ Play Music
+    </button>
+
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <div class="logo">♡ Our Little World ♡</div>
+
+        <div class="nav-links">
+
+            <button class="selected" onclick="showPage('home')">Home</button>
+
+            <button onclick="showPage('journey')">Journey</button>
+
+            <button onclick="showPage('letter')">Letter</button>
+
+            <button onclick="showPage('memories')">Memories</button>
+
+            <button onclick="showPage('reasons')">Reasons</button>
+
+            <button onclick="showPage('surprise')">Surprise</button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ALL PAGES -->
+    <main>
+
+
+        <!-- PAGE 1: HOME -->
+        <section id="home" class="page active">
+
+            <div class="home-content">
+
+                <p class="small-text">
+                    ✧ A little surprise made with love ✧
+                </p>
+
+                <div class="decoration">🎀</div>
+
+                <h1>Happy 6 Months!</h1>
+
+                <h2>To My Special Person, Yogapriya 💜</h2>
+
+                <div class="big-heart">♡</div>
+
+                <p class="home-message">
+                    Six months of beautiful memories,
+                    little moments, endless conversations
+                    and a journey that means so much to me.
+                    This little website is specially made for you!
+                </p>
+
+                <div class="date">
+                    11 June 2026 — 11 December 2026
+                </div>
+
+                <button class="main-btn" onclick="showPage('journey')">
+                    Start Our Story ♡
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PAGE 2: OUR JOURNEY -->
+        <section id="journey" class="page">
+
+            <div class="content">
+
+                <p class="small-text">✧ Every story has a beginning ✧</p>
+
+                <h1>Our Little Journey 🌷</h1>
+
+                <p class="section-description">
+                    Six months, six little chapters of our story.
+                </p>
+
+                <div class="timeline">
+
+                    <div class="timeline-card">
+                        <span>11 June 2026</span>
+                        <h2>♡ The Beginning</h2>
+                        <p>unoda vazhkai laa enaku edam okie nu official ahh sona naal.</p>
+                    </div>
+
+                    <div class="timeline-card">
+                        <span>Month 2</span>
+                        <h2>💕 Growing Together</h2>
+                        <p>neriya pesi jolly ahh ella naalum enkuda sanda potutu enkudaeyy irunthu oruthar ku oruthar nala therinjukitu.</p>
+                    </div>
+
+                    <div class="timeline-card">
+                        <span>Month 3</span>
+                        <h2>🌸 Little Moments</h2>
+                        <p>ella naal mrng unta 8 maniku pesa seekirama ready agitu un voice laa thangoo kekudhaa nu kepila..eppaaaaa.</p>
+                    </div>
+
+                    <div class="timeline-card">
+                        <span>Month 4</span>
+                        <h2>💜 More Memories</h2>
+                        <p>oct 3 namba kalayanam panitu....epppaaaa</p>
+                    </div>
+
+                    <div class="timeline-card">
+                        <span>Month 5</span>
+                        <h2>🧸 Still Growing</h2>
+                        <p>Ella vishiyathum purinjukitu ona irunthukitu namba vazhkai nala oru vishiyam.</p>
+                    </div>
+
+                    <div class="timeline-card">
+                        <span>11 December 2026</span>
+                        <h2>🎀 Six Months!</h2>
+                        <p>Idhu oru chinna milestone dhn.</p>
+                    </div>
+
+                </div>
+
+                <button class="main-btn" onclick="showPage('letter')">
+                    Open My Letter 💌
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PAGE 3: LOVE LETTER -->
+        <section id="letter" class="page">
+
+            <div class="content">
+
+                <p class="small-text">✧ Something from my heart ✧</p>
+
+                <h1>A Little Letter For You 💌</h1>
+
+                <p>Tap the envelope to open your surprise!</p>
+
+
+                <div class="envelope-container"
+                     onclick="openEnvelope()">
+
+                    <div class="envelope" id="envelope">
+
+                        <div class="envelope-back"></div>
+
+                        <div class="letter-paper">
+
+                            <span>For Yogapriya ♡</span>
+
+                            <p>A little message...</p>
+
+                            <span>With love 💜</span>
+
+                        </div>
+
+                        <div class="envelope-flap"></div>
+
+                        <div class="envelope-heart">♥</div>
+
+                    </div>
+
+                </div>
+
+
+                <p class="hint" id="hint">
+                    Click the envelope to open 💜
+                </p>
+
+
+                <div class="letter-message" id="letterMessage">
+
+                    <h2>Dear Amma, ♡</h2>
+
+                    <p id="typedText"></p>
+
+                    <p class="signature">
+                        With love,<br>
+                        Pugazhenthi 💜
+                    </p>
+
+                </div>
+
+
+                <button class="main-btn" onclick="showPage('memories')">
+                    Our Memories 📸
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PAGE 4: MEMORIES -->
+        <section id="memories" class="page">
+
+            <div class="content">
+
+                <p class="small-text">✧ Little moments, big memories ✧</p>
+
+                <h1>Our Memory Gallery 📸</h1>
+
+                <p class="section-description">
+                    Five pictures and one video.
+                    Every one of them is special to me. 💜
+                </p>
+
+
+                <div class="gallery">
+
+                    <!-- PHOTO 1 -->
+                    <div class="polaroid">
+
+                        <img src="photos/photo1.jpg"
+                             alt="Our first memory">
+
+                        <p>Our First Memory ♡</p>
+
+                    </div>
+
+
+                    <!-- PHOTO 2 -->
+                    <div class="polaroid">
+
+                        <img src="photos/photo2.jpg"
+                             alt="Our second memory">
+
+                        <p>My Favourite Moment 💜</p>
+
+                    </div>
+
+
+                    <!-- PHOTO 3 -->
+                    <div class="polaroid">
+
+                        <img src="photos/photo3.jpg"
+                             alt="Our third memory">
+
+                        <p>Just You & Me 🌷</p>
+
+                    </div>
+
+
+                    <!-- PHOTO 4 -->
+                    <div class="polaroid">
+
+                        <img src="photos/photo4.jpg"
+                             alt="Our fourth memory">
+
+                        <p>A Beautiful Day 🎀</p>
+
+                    </div>
+
+
+                    <!-- PHOTO 5 -->
+                    <div class="polaroid">
+
+                        <img src="photos/photo5.jpg"
+                             alt="Our fifth memory">
+
+                        <p>Forever Remembered 💕</p>
+
+                    </div>
+
+
+                    <!-- VIDEO -->
+                    <div class="polaroid video-card">
+
+                        <video controls playsinline preload="metadata">
+
+                            <source src="videos/ourvideo.mp4"
+                                    type="video/mp4">
+
+                            Your browser does not support video.
+
+                        </video>
+
+                        <p>Our Little Movie 🎬💜</p>
+
+                    </div>
+
+                </div>
+
+
+                <p class="gallery-ending">
+                    Five pictures, one video,
+                    countless memories. ♡
+                </p>
+
+
+                <button class="main-btn" onclick="showPage('reasons')">
+                    Six Reasons 💜
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PAGE 5: SIX REASONS -->
+        <section id="reasons" class="page">
+
+            <div class="content">
+
+                <p class="small-text">✧ Six little things I adore ✧</p>
+
+                <h1>6 Reasons You're Special 💜</h1>
+
+                <p class="section-description">
+                    Just six little reasons out of countless others.
+                </p>
+
+
+                <div class="reasons-grid">
+
+                    <div class="reason-card">
+
+                        <span>01 🌸</span>
+
+                        <h2>unoda siripu</h2>
+
+                        <p>
+                            Enoda oovuru time yum nee sirikuradhaa pakum bodhu enoda life laa elameyy kedaichaa mathiri irukum....
+                        </p>
+
+                    </div>
+
+
+                    <div class="reason-card">
+
+                        <span>02 🎀</span>
+
+                        <h2>unoda kovam</h2>
+
+                        <p>
+                            Chinna pulla mathiri kova patukitu enta vandhu thiti seri panitu ennaiyaa konji... .
+                        </p>
+
+                    </div>
+
+
+                    <div class="reason-card">
+
+                        <span>03 🧸</span>
+
+                        <h2>Un azhagu</h2>
+
+                        <p>
+                            Maybe aakash laa adhaa pathu naa uniaya rasikama irunthurukalam ana oovuru time ipo oovuru naalum unoda pic pakati enaku naal eyy odala... nee avolo azhaguu
+                        </p>
+
+                    </div>
+
+
+                    <div class="reason-card">
+
+                        <span>04 💕</span>
+
+                        <h2>Unoda pechu</h2>
+
+                        <p>
+                            chinna chinna vishiyathukum enaku full clarifications kuduthukitu ennaiyaa matumeyy unoda manasulaa vechu ennaiya pathiyee yosichu enakagaveyy irunthu... enaku ena sola nu thrlaaa
+                        </p>
+
+                    </div>
+
+
+                    <div class="reason-card">
+
+                        <span>05 🌷</span>
+
+                        <h2>unoda support</h2>
+
+                        <p>
+                            Rmba nandrii dii pondattiiii ella edathaluym en kuda veyy irukaa enoda lowest phase laa en kuda irukaa... enoda high phase laa nee matum dhnn kudaaa irupaa...
+                        </p>
+
+                    </div>
+
+
+                    <div class="reason-card">
+
+                        <span>06 💜</span>
+
+                        <h2>Simply You</h2>
+
+                        <p>
+                            indhaa reasons lam solanum neyyy ilaaa dii yogapriya nu sonaa podhum enaku pudikum avalodhn no other reasons.....
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <button class="main-btn" onclick="showPage('surprise')">
+                    One Last Surprise 🎁
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PAGE 6: FINAL SURPRISE -->
+        <section id="surprise" class="page">
+
+            <div class="content surprise-content">
+
+                <p class="small-text">
+                    ✧ And finally, my favourite person... ✧
+                </p>
+
+                <div class="surprise-heart">💜</div>
+
+                <h1>Happy 6 Months, Papaaaaa!</h1>
+
+                <p class="final-message">
+
+                    6 months agiruchu, innum neriya nambaa paka iruku...
+                    unoda chinna paiyan dhn ana enoda pechayum keluu...
+
+                    unoda paiyan dhnn naanu unaiyaa vitaa indhaa ulagathulaa yarum enakunu kedaiyadhu😭😭
+                    vera yarum naa yethir pakavum ilaa venavum venam enaku nee oruthi podhum enaku...
+                    unoda loyalty dhn enoda royalty...
+                    simple ahh solren dii pondatti nee podhum thangoo enoda vazhkai laa kedaichaa varam nee matum dhnn...
+                    nee tholla panra adhu idhu nu nee nenachalum enaku chinna pullaiyaa dhn theriyuraa en pulla nee...
+                    so enaku onum ilaaa nee kudaa iru podhum en thangameyyy.....
+                    nee podhum thangoo ena analum...yaru ena sonalum nee matum dhnnn...
+                    innum oru 8 yrss laa kandipaa veraa 6th month celebrate panuvom... apoo paruu....
+                </p>
+
+
+                <h2 class="forever">
+                    Here's to our next chapter! ♡
+                </h2>
+
+
+                <div class="final-decoration">
+                    🌷 🎀 💜 🎀 🌷
+                </div>
+
+
+                <p class="signature">
+                    Always yours,<br>
+                    Pugazhenthi Yogapriya 💜
+                </p>
+
+
+                <button class="main-btn" onclick="showPage('home')">
+                    ↺ Read Our Story Again
+                </button>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- PAGE NAVIGATION FOOTER -->
+    <div class="page-navigation">
+
+        <button id="prevBtn" onclick="previousPage()">
+            ← Previous
+        </button>
+
+        <span id="pageNumber">01 / 06</span>
+
+        <button id="nextBtn" onclick="nextPage()">
+            Next →
+        </button>
+
+    </div>
+
+
+    <footer>
+
+        Made with ♡ by Pugazhenthi for Yogapriya
+
+        <p>11.06.2026 — 11.12.2026</p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

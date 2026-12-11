@@ -1,0 +1,815 @@
+
+/* =====================================
+   SIX MONTHS OF US - LAVENDER THEME
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --lavender: #d8c2f2;
+    --purple: #a17acb;
+    --deep-purple: #77529f;
+    --dark-purple: #563c78;
+    --light-purple: #f4edff;
+    --white: #ffffff;
+    --text: #725c89;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text);
+    background:
+        linear-gradient(135deg,
+        #f8f3ff,
+        #eadfff,
+        #fff8ff);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =====================================
+   FLOATING HEARTS
+===================================== */
+
+#hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -50px;
+    color: #a982d5;
+    opacity: 0.75;
+    animation: floatUp linear forwards;
+    text-shadow: 0 0 10px #c9a9ed;
+}
+
+@keyframes floatUp {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+/* =====================================
+   NAVIGATION BAR
+===================================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    width: 100%;
+    padding: 16px 4%;
+
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 4px 20px #9873c922;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: 'Pacifico', cursive;
+    color: var(--purple);
+    font-size: 22px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.nav-links button {
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--deep-purple);
+
+    padding: 10px 14px;
+    border-radius: 25px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-links button:hover {
+    background: #eee2ff;
+    transform: translateY(-2px);
+}
+
+.nav-links button.selected {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 4px 12px #9873c944;
+}
+
+/* =====================================
+   SEPARATE PAGE SYSTEM
+===================================== */
+
+main {
+    position: relative;
+    z-index: 1;
+    min-height: 75vh;
+}
+
+.page {
+    display: none;
+    width: 100%;
+    min-height: calc(100vh - 160px);
+
+    padding: 50px 20px;
+
+    text-align: center;
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    animation: pageEnter 0.55s ease;
+}
+
+@keyframes pageEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.content,
+.home-content {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+}
+
+/* =====================================
+   TYPOGRAPHY
+===================================== */
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: var(--purple);
+
+    font-size: clamp(32px, 5vw, 52px);
+
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: var(--deep-purple);
+    margin: 15px 0;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.small-text {
+    color: var(--purple);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    max-width: 600px;
+    margin: 15px auto;
+}
+
+/* =====================================
+   DECORATIONS
+===================================== */
+
+.decoration {
+    font-size: 35px;
+    margin: 15px;
+}
+
+.big-heart {
+    font-size: 105px;
+    color: var(--purple);
+    margin: 25px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+}
+
+.home-message {
+    max-width: 600px;
+    margin: 20px auto;
+    font-size: 17px;
+}
+
+.date {
+    color: var(--deep-purple);
+    font-weight: 700;
+    margin: 25px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.main-btn {
+    border: none;
+
+    background: linear-gradient(
+        135deg,
+        #c9adeb,
+        #9870c5
+    );
+
+    color: white;
+
+    padding: 15px 28px;
+    border-radius: 30px;
+
+    margin: 20px 5px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px #9873c944;
+
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px #9873c966;
+}
+
+/* =====================================
+   TIMELINE
+===================================== */
+
+.timeline {
+    max-width: 650px;
+    margin: 35px auto;
+
+    border-left: 3px solid var(--lavender);
+
+    padding-left: 25px;
+    text-align: left;
+}
+
+.timeline-card {
+    position: relative;
+
+    background: white;
+
+    padding: 22px;
+    border-radius: 18px;
+
+    margin: 25px 0;
+
+    box-shadow: 0 5px 20px #9873c922;
+
+    transition: 0.3s;
+}
+
+.timeline-card:hover {
+    transform: translateX(5px);
+}
+
+.timeline-card::before {
+    content: "♡";
+
+    position: absolute;
+    left: -40px;
+    top: 15px;
+
+    color: var(--purple);
+    font-size: 24px;
+
+    background: #f5efff;
+}
+
+.timeline-card span {
+    color: var(--purple);
+    font-weight: 700;
+}
+
+/* =====================================
+   ENVELOPE ANIMATION
+===================================== */
+
+.envelope-container {
+    display: flex;
+    justify-content: center;
+
+    margin: 70px auto 35px;
+
+    perspective: 800px;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+
+    width: 270px;
+    height: 180px;
+
+    background: #b99ade;
+    border-radius: 5px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+
+    background: #9874c1;
+
+    z-index: 1;
+}
+
+.letter-paper {
+    position: absolute;
+
+    width: 235px;
+    height: 150px;
+
+    left: 17px;
+    bottom: 5px;
+
+    background: white;
+
+    padding: 22px 10px;
+
+    border-radius: 5px;
+
+    z-index: 2;
+
+    transition: transform 0.9s ease;
+}
+
+.letter-paper span {
+    color: var(--purple);
+    font-weight: 700;
+}
+
+.envelope-flap {
+    position: absolute;
+
+    top: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 135px solid transparent;
+    border-right: 135px solid transparent;
+    border-top: 100px solid #d8c2f2;
+
+    transform-origin: top;
+    transition: transform 0.8s;
+
+    z-index: 4;
+}
+
+.envelope-heart {
+    position: absolute;
+
+    top: 72px;
+    left: 117px;
+
+    color: white;
+    font-size: 32px;
+
+    z-index: 5;
+    transition: 0.4s;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .letter-paper {
+    transform: translateY(-125px);
+    z-index: 5;
+}
+
+.envelope.open .envelope-heart {
+    opacity: 0;
+}
+
+.hint {
+    color: var(--purple);
+    font-weight: 700;
+}
+
+/* =====================================
+   LETTER
+===================================== */
+
+.letter-message {
+    display: none;
+
+    max-width: 600px;
+
+    margin: 35px auto;
+
+    background: white;
+
+    padding: 32px;
+
+    border: 2px dashed var(--lavender);
+    border-radius: 22px;
+
+    text-align: left;
+
+    box-shadow: 0 8px 25px #9873c922;
+}
+
+.letter-message.show {
+    display: block;
+    animation: pageEnter 0.7s ease;
+}
+
+#typedText {
+    min-height: 180px;
+    white-space: pre-line;
+}
+
+.signature {
+    font-family: 'Pacifico', cursive;
+    color: var(--purple);
+
+    font-size: 20px;
+
+    text-align: right;
+    margin-top: 25px;
+}
+
+/* =====================================
+   MEMORY GALLERY
+===================================== */
+
+.gallery {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 28px;
+
+    max-width: 850px;
+
+    margin: 40px auto;
+}
+
+.polaroid {
+    background: white;
+
+    padding: 13px 13px 22px;
+
+    border-radius: 8px;
+
+    box-shadow: 0 8px 25px #9873c933;
+
+    transition: 0.3s;
+}
+
+.polaroid:nth-child(odd) {
+    transform: rotate(-2deg);
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.04);
+    z-index: 2;
+}
+
+.polaroid img,
+.polaroid video {
+    width: 100%;
+    height: 250px;
+
+    object-fit: cover;
+
+    display: block;
+
+    background: var(--light-purple);
+
+    border-radius: 5px;
+}
+
+.polaroid p {
+    margin-top: 14px;
+
+    color: var(--purple);
+
+    font-family: 'Pacifico', cursive;
+}
+
+.gallery-ending {
+    font-family: 'Pacifico', cursive;
+    color: var(--purple);
+    font-size: 20px;
+    margin: 25px;
+}
+
+.video-card {
+    border: 2px dashed var(--lavender);
+}
+
+/* =====================================
+   SIX REASONS
+===================================== */
+
+.reasons-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    max-width: 800px;
+
+    margin: 35px auto;
+}
+
+.reason-card {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px #9873c922;
+
+    transition: 0.3s;
+}
+
+.reason-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px #9873c944;
+}
+
+.reason-card span {
+    color: var(--purple);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.reason-card p {
+    font-size: 14px;
+}
+
+/* =====================================
+   FINAL SURPRISE
+===================================== */
+
+.surprise-content {
+    max-width: 750px;
+}
+
+.surprise-heart {
+    font-size: 100px;
+    margin: 25px;
+
+    animation: heartbeat 1.5s infinite;
+}
+
+.final-message {
+    max-width: 620px;
+    margin: 25px auto;
+    font-size: 17px;
+}
+
+.forever {
+    font-family: 'Pacifico', cursive;
+    color: var(--purple);
+    margin: 30px 0;
+}
+
+.final-decoration {
+    font-size: 25px;
+    margin: 20px;
+}
+
+/* =====================================
+   MUSIC BUTTON
+===================================== */
+
+.music-btn {
+    position: fixed;
+
+    bottom: 20px;
+    right: 20px;
+
+    z-index: 30;
+
+    background: var(--deep-purple);
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    padding: 13px 20px;
+
+    font-family: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px #77529f55;
+
+    transition: 0.3s;
+}
+
+.music-btn:hover {
+    background: var(--purple);
+    transform: scale(1.05);
+}
+
+/* =====================================
+   PREVIOUS / NEXT NAVIGATION
+===================================== */
+
+.page-navigation {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    padding: 20px;
+}
+
+.page-navigation button {
+    border: 1px solid var(--lavender);
+
+    background: white;
+    color: var(--deep-purple);
+
+    padding: 11px 22px;
+    border-radius: 25px;
+
+    font-family: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.page-navigation button:hover {
+    background: var(--purple);
+    color: white;
+}
+
+.page-navigation button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+#pageNumber {
+    color: var(--purple);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+
+    background: #fffaff;
+
+    color: var(--purple);
+
+    padding: 22px;
+
+    font-size: 14px;
+}
+
+/* =====================================
+   MOBILE RESPONSIVE DESIGN
+===================================== */
+
+@media(max-width: 700px) {
+
+    .navbar {
+        justify-content: center;
+        text-align: center;
+        padding: 14px 10px;
+    }
+
+    .logo {
+        width: 100%;
+    }
+
+    .nav-links {
+        gap: 4px;
+    }
+
+    .nav-links button {
+        font-size: 11px;
+        padding: 9px 10px;
+    }
+
+    .page {
+        padding: 35px 15px;
+        min-height: calc(100svh - 200px);
+    }
+
+    .gallery,
+    .reasons-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+    }
+
+    .polaroid img,
+    .polaroid video {
+        height: 250px;
+    }
+
+    .letter-message {
+        padding: 22px;
+    }
+
+    .page-navigation {
+        gap: 12px;
+    }
+
+    .page-navigation button {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    .music-btn {
+        bottom: 12px;
+        right: 12px;
+    }
+
+}
